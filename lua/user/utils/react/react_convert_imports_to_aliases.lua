@@ -9,6 +9,10 @@ local M = {}
 --
 
 function M.run()
+	if not vim.tbl_contains({ "javascriptreact", "typescriptreact" }, vim.bo.filetype) then
+		return
+	end
+
 	local buffer_id = vim.api.nvim_get_current_buf()
 	local buffer_lines = vim.api.nvim_buf_get_lines(buffer_id, 0, -1, false)
 	local path_pattern = "%.%./[%.%./a-zA-Z0-9]+"

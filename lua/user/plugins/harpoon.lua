@@ -20,7 +20,7 @@ return {
 		end, opts)
 
 		-- Navigate to files 1–6 in list
-		for i = 1, 6 do
+		for i = 1, 8 do
 			keymap("n", "<leader>" .. i, function()
 				harpoon:list():select(i)
 			end, opts)

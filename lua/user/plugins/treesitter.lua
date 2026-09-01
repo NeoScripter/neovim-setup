@@ -26,6 +26,8 @@ return {
 			"javascript",
 			"jsx",
 			"php",
+			"css",
+			"html",
 		}
 
 		-- Only install parsers that aren't already installed,

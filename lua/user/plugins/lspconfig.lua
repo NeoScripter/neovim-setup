@@ -230,9 +230,9 @@ return {
 					},
 				},
 			},
-			vtsls = {
-				filetypes = { "vue" },
-			},
+			-- vtsls = {
+			-- 	filetypes = { "vue" },
+			-- },
 
 			-- clangd = {},
 			-- gopls = {},
