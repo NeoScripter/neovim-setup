@@ -39,6 +39,10 @@ vim.api.nvim_create_user_command("EditDownloads", require("user.utils.edit-downl
 	desc = "Edit downloads directory",
 })
 
+vim.api.nvim_create_user_command("AddNote", require("user.utils.notes.add_note").run, {
+	desc = "Add a note",
+})
+
 vim.api.nvim_create_user_command("Undotree", function(opts)
 	local args = opts.fargs
 	local cmd = args[1]

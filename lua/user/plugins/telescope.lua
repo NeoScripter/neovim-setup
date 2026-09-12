@@ -109,10 +109,29 @@ return {
 			end,
 		},
 		{
-			"<leader>sn",
+			"<leader>sv",
 			function()
 				require("telescope.builtin").find_files({
 					cwd = vim.fn.stdpath("config"),
+				})
+			end,
+		},
+		{
+			"<leader>sn",
+			function()
+				require("telescope.builtin").find_files({
+					prompt_title = "Search Notes",
+					-- vimgrep_arguments = {
+					-- 	"rg",
+					-- 	"-L",
+					-- 	"--color=never",
+					-- 	"--no-heading",
+					-- 	"--with-filename",
+					-- 	"--line-number",
+					-- 	"--column",
+					-- 	"--smart-case",
+					-- },
+					cwd = vim.fn.expand("~/Documents/notes"),
 				})
 			end,
 		},
