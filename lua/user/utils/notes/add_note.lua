@@ -1,31 +1,31 @@
 local M = {}
 
 function M.run()
-	local notes_dir = vim.fn.expand("~/Documents/notes")
-
-	vim.ui.input({ prompt = "Enter the new note name: " }, function(name)
-		if name == nil or name == "" then
-			vim.api.nvim_echo({ { "\n ✗ Process aborted" } }, false, {})
+	vim.ui.input({
+		prompt = "Enter the new note name: ",
+	}, function(new_name)
+		if new_name == nil or new_name == "" then
+			echo_error("Filename was not supplied")
 			return
 		end
 
-		name = name:gsub("%.md$", "")
-		vim.fn.mkdir(notes_dir, "p")
+		local dir = vim.fn.expand("~/Documents/notes/")
+		local cmd = string.format([[fd -t f -i -E .git '%s' '%s']], new_name, dir)
 
-		local path = notes_dir .. "/" .. name .. ".md"
+		local matched_files = vim.fn.split(vim.fn.system(cmd), "\n")
 
-		if vim.fn.filereadable(path) == 1 then
-			local base, num = name:match("^(.-)_(%d+)$")
-			base = base or name
-			num = tonumber(num) or 0
-
-			repeat
-				num = num + 1
-				path = notes_dir .. "/" .. base .. "_" .. num .. ".md"
-			until vim.fn.filereadable(path) == 0
+		if #matched_files == 1 then
+			new_name = new_name .. "_2"
+		elseif #matched_files > 1 then
+			local qnt = #matched_files
+			local vol = qnt + 1
+			new_name = new_name .. "_" .. vol
 		end
 
-		vim.cmd.edit(path)
+		local path = dir .. new_name .. ".md"
+		vim.fn.system(string.format([[touch '%s']], path))
+
+		vim.cmd("e " .. path)
 	end)
 end
 
