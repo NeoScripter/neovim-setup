@@ -26,6 +26,8 @@ function M.run()
 		vim.fn.system(string.format([[touch '%s']], path))
 
 		vim.cmd("e " .. path)
+
+		vim.api.nvim_buf_set_lines(vim.api.nvim_get_current_buf(), 0, -1, false, { new_name, "" })
 	end)
 end
 

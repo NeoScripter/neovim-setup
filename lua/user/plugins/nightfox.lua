@@ -19,5 +19,6 @@ return {
 
 		-- Load your preferred theme from the Nightfox family
 		vim.cmd("colorscheme duskfox")
+		-- vim.cmd("colorscheme dayfox")
 	end,
 }

@@ -1,5 +1,13 @@
 require("luasnip.session.snippet_collection").clear_snippets("php")
 
+vim.lsp.config("emmet_language_server", {
+	cmd = { "emmet-language-server", "--stdio" },
+	filetypes = { "php", "html", "css", "scss", "javascriptreact", "typescriptreact" },
+	root_markers = { ".git" },
+})
+
+vim.lsp.enable("emmet_language_server")
+
 local ls = require("luasnip")
 
 local s = ls.snippet
@@ -23,4 +31,9 @@ ls.add_snippets("php", {
 	s("peach", fmt("<?php foreach ({}) :?>\n\t{}\n<?php endforeach ;?>", { i(1), i(2) })),
 	s("cl", fmt("class='{}'", { i(1) })),
 	s("stype", fmt("declare(strict_types=1);\n{}", { i(0) })),
+	-- s("div", fmt("<div>{}</div>", { i(0) })),
+	-- s("p", fmt("<p>{}</p>", { i(0) })),
+	-- s("li", fmt("<li>{}</li>", { i(0) })),
+	-- s("a", fmt("<a href={}>{}</a>", { i(1), i(2) })),
+	-- s("section", fmt("<section>{}</section>", { i(0) })),
 })

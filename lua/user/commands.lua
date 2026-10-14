@@ -77,7 +77,8 @@ local function toggle_update_assets_autocmd()
 	group_id = vim.api.nvim_create_augroup("hot-module-refresh", { clear = true })
 
 	local cb = function()
-		local command = "npm run build > /dev/null 2>&1 && sleep 0.5 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		local command = "npm run build > /dev/null 2>&1 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		-- local command = "npm run build > /dev/null 2>&1;"
 		-- local command = "sleep 0.25 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		vim.fn.jobstart(command, {
 			stdout_buffered = true,

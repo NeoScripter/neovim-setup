@@ -119,18 +119,18 @@ return {
 		{
 			"<leader>sn",
 			function()
-				require("telescope.builtin").find_files({
+				require("telescope").extensions.live_grep_args.live_grep_args({
 					prompt_title = "Search Notes",
-					-- vimgrep_arguments = {
-					-- 	"rg",
-					-- 	"-L",
-					-- 	"--color=never",
-					-- 	"--no-heading",
-					-- 	"--with-filename",
-					-- 	"--line-number",
-					-- 	"--column",
-					-- 	"--smart-case",
-					-- },
+					vimgrep_arguments = {
+						"rg",
+						"-L",
+						"--color=never",
+						"--no-heading",
+						"--with-filename",
+						"--line-number",
+						"--column",
+						"--smart-case",
+					},
 					cwd = vim.fn.expand("~/Documents/notes"),
 				})
 			end,

@@ -21,6 +21,6 @@ require("lazy").setup("user.plugins", {
 		notify = false,
 	},
 	install = {
-		colorscheme = { "nightfox", "habamax" },
+		colorscheme = { "nightfox" },
 	},
 })
