@@ -215,3 +215,10 @@ end, {
 	desc = "Expand quickfix lines",
 })
 
+vim.keymap.set("n", "<leader>p", function()
+	require("user.utils.str.convert_to_dict").run()
+end, {
+	desc = "Convert Russian text to a dictionary entry",
+})
+
+

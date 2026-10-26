@@ -78,6 +78,7 @@ local function toggle_update_assets_autocmd()
 
 	local cb = function()
 		local command = "npm run build > /dev/null 2>&1 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		-- local command = "~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		-- local command = "npm run build > /dev/null 2>&1;"
 		-- local command = "sleep 0.25 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		vim.fn.jobstart(command, {
