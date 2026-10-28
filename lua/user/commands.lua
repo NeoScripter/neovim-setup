@@ -149,3 +149,7 @@ vim.api.nvim_create_autocmd("BufRead", {
 -- vim.keymap.set("n", "<leader>m", function()
 -- 	require("user.utils.react.react_convert_imports_to_aliases").run()
 -- end)
+
+vim.api.nvim_create_user_command("ReplaceDict", require("user.utils.str.replace-dict").run, {
+	desc = "replace directory",
+})
