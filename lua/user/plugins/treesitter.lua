@@ -17,7 +17,6 @@ return {
 			"vimdoc",
 			"query",
 			"json",
-			"jsonc",
 			"yaml",
 			"markdown",
 			"markdown_inline",

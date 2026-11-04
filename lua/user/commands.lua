@@ -77,7 +77,7 @@ local function toggle_update_assets_autocmd()
 	group_id = vim.api.nvim_create_augroup("hot-module-refresh", { clear = true })
 
 	local cb = function()
-		local command = "npm run build > /dev/null 2>&1 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		local command = "npm run build > /dev/null 2>&1 || ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		-- local command = "~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		-- local command = "npm run build > /dev/null 2>&1;"
 		-- local command = "sleep 0.25 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
@@ -95,7 +95,7 @@ local function toggle_update_assets_autocmd()
 
 	vim.api.nvim_create_autocmd("BufWritePost", {
 		group = group_id,
-		pattern = { "*.php", "*.html", "*.scss", "*.css", "*.ts", "*.js", "*.jsx", "*.tsx" },
+		pattern = { "*.php", "*.html", "*.scss", "*.css", "*.ts", "*.js", "*.jsx", "*.tsx", "*.rs", "*.stpl" },
 		callback = cb,
 	})
 
@@ -146,10 +146,19 @@ vim.api.nvim_create_autocmd("BufRead", {
 	end,
 })
 
+-- vim.api.nvim_create_autocmd({
+-- 	"BufNewFile",
+-- 	"BufRead",
+-- }, {
+-- 	pattern = "*.stpl",
+-- 	callback = function()
+-- 		vim.cmd("set ft=html")
+-- 	end,
+-- })
 -- vim.keymap.set("n", "<leader>m", function()
 -- 	require("user.utils.react.react_convert_imports_to_aliases").run()
 -- end)
 
-vim.api.nvim_create_user_command("ReplaceDict", require("user.utils.str.replace-dict").run, {
-	desc = "replace directory",
-})
+-- vim.api.nvim_create_user_command("ReplaceDict", require("user.utils.str.replace-dict").run, {
+-- 	desc = "replace directory",
+-- })
