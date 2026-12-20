@@ -77,7 +77,8 @@ local function toggle_update_assets_autocmd()
 	group_id = vim.api.nvim_create_augroup("hot-module-refresh", { clear = true })
 
 	local cb = function()
-		local command = "npm run build > /dev/null 2>&1 || ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		-- local command = "npm run build > /dev/null 2>&1 || ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
+		local command = "npm run build > /dev/null 2>&1 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		-- local command = "~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
 		-- local command = "npm run build > /dev/null 2>&1;"
 		-- local command = "sleep 0.25 && ~/.config/i3/i3-utils/nvim/ws9_f5.sh;"
@@ -101,6 +102,40 @@ local function toggle_update_assets_autocmd()
 
 	print("Auto build: enabled")
 end
+
+local go_job_id = nil
+
+vim.api.nvim_create_autocmd("BufWritePost", {
+	group = vim.api.nvim_create_augroup("GoAutoUpdate", { clear = true }),
+	pattern = { "*.go" },
+	callback = function()
+		if go_job_id ~= nil then
+			vim.fn.jobstop(go_job_id)
+		end
+
+		go_job_id = vim.fn.jobstart({ "go", "run", "main.go" }, {
+			stdout_buffered = true,
+			on_stdout = function(_, data)
+				if data then
+					for _, val in pairs(data) do
+						if val ~= nil and val ~= "" then
+							print(val)
+						end
+					end
+				end
+			end,
+			on_stderr = function(_, data)
+				if data then
+					for _, val in pairs(data) do
+						if val ~= nil and val ~= "" then
+							print(val)
+						end
+					end
+				end
+			end,
+		})
+	end,
+})
 
 vim.api.nvim_create_user_command("ToggleAutoBuild", toggle_update_assets_autocmd, {
 	desc = "Toggle Auto Build and Update Frontend Assets When Any File Changes",
@@ -146,6 +181,18 @@ vim.api.nvim_create_autocmd("BufRead", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("User", {
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").stpl = {
+			install_info = {
+				url = "https://github.com/NeoScripter/treesitter-sailfish",
+				branch = "main", -- only needed if different from default branch
+				queries = "queries/neovim", -- also install queries from given directory
+			},
+		}
+	end,
+})
 -- vim.api.nvim_create_autocmd({
 -- 	"BufNewFile",
 -- 	"BufRead",

@@ -214,6 +214,7 @@ return {
 		local servers = {
 			html = {},
 			cssls = {},
+			gopls = {},
 			emmet_language_server = {
 				cmd = { "emmet-language-server", "--stdio" },
 				filetypes = { "php", "html", "css", "scss", "javascriptreact", "typescriptreact" },

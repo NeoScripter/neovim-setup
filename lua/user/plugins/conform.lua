@@ -25,6 +25,11 @@ return {
 				args = { "$FILENAME" },
 				stdin = false,
 			},
+			-- gofmt = {
+			-- 	command = "gofmt -w",
+			-- 	args = { "$FILENAME" },
+			-- 	stdin = false,
+			-- },
 			prettier = {
 				prepend_args = {
 					"--tab-width",
@@ -55,6 +60,7 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			php = { "pint" },
+			go = { "goimports", "gofmt", stop_after_first = true },
 			blade = { "blade-formatter" },
 			javascript = { "prettier" },
 			typescript = { "prettier" },
